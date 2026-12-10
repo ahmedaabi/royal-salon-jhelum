@@ -50,7 +50,7 @@ section{padding:68px 0;scroll-margin-top:64px}
 .sec-head h2{font-size:clamp(2.1rem,5vw,3.1rem);margin-bottom:10px}
 .sec-head .script{color:var(--gold);font-size:1.9rem;display:block;margin-bottom:2px}
 
-/* nav — black, logo apne asal rang mein */
+/* nav — black, with the original logo */
 .nav{position:sticky;top:0;z-index:40;background:var(--black);color:#fff;border-bottom:1px solid #2a241c}
 .nav-in{display:flex;align-items:center;gap:2px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;padding:6px 0}
@@ -63,7 +63,7 @@ section{padding:68px 0;scroll-margin-top:64px}
 .nav .book{margin-left:8px;background:var(--gold-bright);color:#1a1206;text-decoration:none;font-weight:600;padding:10px 20px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
 .nav .book:hover{background:var(--gold-soft)}
 
-/* hero — black, jaise logo */
+/* hero — black, like the logo */
 .hero{background:var(--black);color:#f7f1e6;padding:52px 0 64px}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
 .hero-logo{width:132px;height:132px;margin-bottom:8px}
@@ -109,7 +109,7 @@ section{padding:68px 0;scroll-margin-top:64px}
 .ticker i{font-style:normal;opacity:.55}
 @keyframes tick{to{transform:translateX(-50%)}}
 
-/* ek line mein bunyadi baatein */
+/* key facts */
 .facts{padding:30px 0 6px}
 .facts-row{display:flex;flex-wrap:wrap;gap:8px 0;border-bottom:1px solid var(--line);padding-bottom:26px}
 .facts-row p{flex:1 1 200px;padding:0 22px;font-size:.98rem;color:var(--muted)}
@@ -166,7 +166,7 @@ section{padding:68px 0;scroll-margin-top:64px}
 .bridal .small-note{color:#b7a68c}
 .bridal .small-note a{color:var(--gold-soft)}
 
-/* deals — menu style list, cards nahi */
+/* deals */
 .deal-list{border-top:1px solid var(--line)}
 .deal{display:grid;grid-template-columns:1fr auto;gap:6px 28px;padding:24px 4px;border-bottom:1px solid var(--line);align-items:start}
 .deal .when{font-size:.88rem;color:var(--gold);font-weight:600}
@@ -219,7 +219,7 @@ input:focus,select:focus{outline:2px solid var(--gold-bright);outline-offset:1px
 .faq .a{padding:0 4px 20px;color:var(--muted);max-width:68ch}
 .faq .a a{color:var(--gold);font-weight:600}
 
-/* footer — black, logo ke saath */
+/* footer — black, with the logo */
 footer{background:var(--black);color:#d8cbb8;padding:54px 0 42px;text-align:center}
 footer .flogo{width:118px;height:118px;margin:0 auto 6px}
 footer .ftag{font-family:"Great Vibes",cursive;font-size:1.8rem;color:var(--gold-soft);margin-bottom:16px}
