@@ -14,17 +14,22 @@
 </head>
 <body>
 
-<nav class="nav" aria-label="Page sections">
+<nav class="nav" aria-label="Page sections" style="position:sticky">
   <div class="wrap nav-in">
     <a class="brand" href="#top" aria-label="Royal Beauty Salon and Spa, Jhelum">
       <img src="assets/logo.jpg" alt="" width="48" height="48">
       <span class="bname"><span class="script">Royal</span><small>Beauty Salon &amp; Spa · Jhelum</small></span>
     </a>
-    <a class="link keep" href="#services">Services</a>
-    <a class="link keep" href="#bridal">Bridal</a>
-    <a class="link" href="#deals">Deals</a>
-    <a class="link" href="#visit">Pata</a>
+    <div class="nav-links" id="navLinks">
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#bridal">Bridal</a>
+      <a class="link" href="#deals">Deals</a>
+      <a class="link" href="#visit">Pata</a>
+    </div>
     <a class="book" href="#book">Book karein</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu kholein" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -91,7 +96,7 @@
     </div>
 
     <div class="panel active" id="panel-bridal" role="tabpanel">
-      <div class="pimg"><img src="assets/service-bridal.webp" alt="Dulhan ki painting — bridal makeup aur sunehra zevar" loading="lazy"></div>
+      <div class="pimg"><img src="assets/hero-bridal.webp" alt="Dulhan ki painting — bridal makeup aur sunehra zevar" loading="lazy"></div>
       <div>
         <h3>Bridal &amp; party makeup</h3>
         <p class="pdesc">Shaadi ke dinon ke liye hamara Signature Package hai — 2 din wala bhi, 3 din wala bhi. Saath aane wali behnon aur doston ke liye party makeup alag se book ho jata hai.</p>
@@ -161,6 +166,22 @@
       </div>
     </div>
     <p class="small-note">Upar wali tasveerein painting hain, hamari clients ki photos nahi. Asal kaam dekhna ho to <a href="https://www.instagram.com/royal_beautysalon_jhelum" target="_blank" rel="noopener">Instagram</a> aur <a href="https://www.tiktok.com/@royal.beauty_salon" target="_blank" rel="noopener">TikTok</a> par videos pari hain.</p>
+  </div>
+</section>
+
+
+<section class="gallery" aria-label="Services ki jhalak">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Kaam ki ek jhalak</h2>
+      <p class="lead">Kisi bhi tasveer par tap karein, usi service ki tafseel khul jayegi.</p>
+    </div>
+    <div class="gal-grid">
+      <button class="gal-item" type="button" data-open-panel="panel-bridal"><img src="assets/hero-bridal.webp" alt="Dulhan ki painting" loading="lazy"><span>Bridal<small>2 din Rs 25,000 · 3 din Rs 35,000</small></span></button>
+      <button class="gal-item" type="button" data-open-panel="panel-hair"><img src="assets/service-hair.webp" alt="Silky smooth baalon ki painting" loading="lazy"><span>Baal<small>Keratin Rs 13,500 se</small></span></button>
+      <button class="gal-item" type="button" data-open-panel="panel-skin"><img src="assets/service-facial.webp" alt="Facial treatment ki painting" loading="lazy"><span>Facial<small>Bundle deals Rs 1,500 se</small></span></button>
+      <button class="gal-item" type="button" data-open-panel="panel-nails"><img src="assets/service-nails.webp" alt="Manicure ki painting" loading="lazy"><span>Nails &amp; Spa<small>Mani-pedi, waxing, massage</small></span></button>
+    </div>
   </div>
 </section>
 
