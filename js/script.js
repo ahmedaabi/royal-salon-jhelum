@@ -1,10 +1,10 @@
-// Ticker: seamless loop ke liye content dohra dein
+// Ticker: repeat content for a seamless loop
 (function(){
   var track = document.getElementById('tickerTrack');
   track.innerHTML += track.innerHTML;
 })();
 
-// Abhi khula hai ya band — Pakistan time, rozana 10:00–20:00
+// Open or closed now — Pakistan time, daily 10:00-20:00
 (function(){
   try{
     var parts = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Karachi',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
@@ -13,12 +13,12 @@
     var mins = h*60+m, open = mins>=600 && mins<1200;
     var dot=document.getElementById('openDot'), txt=document.getElementById('openText'), line=document.getElementById('openLine');
     if(open){
-      txt.textContent='Abhi khula hai · raat 8 bajay band hoga';
-      line.innerHTML='<strong style="color:var(--wa-ink)">Abhi khula hai.</strong> Walk-in bhi aa sakti hain, lekin time book kar ke aana behtar hai. Band raat 8 bajay hoga.';
+      txt.textContent='Open now · closes at 8 PM';
+      line.innerHTML='<strong style="color:var(--wa-ink)">Open now.</strong> Walk-ins are welcome, but booking your time is better. We close at 8 PM.';
     }else{
       dot.classList.add('closed');
-      txt.textContent='Abhi band hai · subah 10 bajay khulega';
-      line.innerHTML='Abhi salon band hai, subah <strong>10 bajay</strong> khulega. Kal ka time abhi se WhatsApp par book kar sakti hain.';
+      txt.textContent='Closed now · opens at 10 AM';
+      line.innerHTML='The salon is closed now and opens at <strong>10 AM</strong>. You can book tomorrow\'s time on WhatsApp now.';
     }
   }catch(e){}
 })();
@@ -57,13 +57,13 @@
     return d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   }
   function update(){
-    var lines=['Assalam-o-Alaikum, mujhe '+service+' book karna hai.'];
+    var lines=['Assalam-o-Alaikum, I want to book '+service+'.'];
     var name=nameEl.value.trim();
-    if(name) lines.push('Mera naam '+name+' hai.');
+    if(name) lines.push('My name is '+name+'.');
     var when=prettyDate(dateEl.value);
-    if(when) lines.push('Din: '+when+(timeEl.value?', time '+timeEl.value:'')+'.');
+    if(when) lines.push('Day: '+when+(timeEl.value?', time '+timeEl.value:'')+'.');
     else if(timeEl.value) lines.push('Time: '+timeEl.value+'.');
-    lines.push('Baraye meharbani bata dein ye time mil jayega ya nahi, aur aaj ki price kya hai. Shukriya!');
+    lines.push('Please let me know if this time is available, and what the price is today. Thank you!');
     var msg=lines.join('\n');
     preview.textContent=msg;
     send.href='https://wa.me/923259094208?text='+encodeURIComponent(msg);
@@ -98,10 +98,10 @@
   btn.addEventListener('click',function(){
     var open=links.classList.toggle('open');
     btn.setAttribute('aria-expanded', open?'true':'false');
-    btn.setAttribute('aria-label', open?'Menu band karein':'Menu kholein');
+    btn.setAttribute('aria-label', open?'Close menu':'Open menu');
   });
   links.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click',function(){ links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Menu kholein'); });
+    a.addEventListener('click',function(){ links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Open menu'); });
   });
 })();
 
