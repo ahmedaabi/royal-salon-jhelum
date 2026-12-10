@@ -126,3 +126,127 @@
   },{threshold:.05,rootMargin:'0px 0px 8% 0px'});
   els.forEach(function(el){ io.observe(el); });
 })();
+
+// Writing animation: script text is revealed like handwriting
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var heroWrites = document.querySelectorAll('.write-hero');
+  if(reduced || !('IntersectionObserver' in window)){
+    document.querySelectorAll('.write').forEach(function(el){ el.classList.add('in'); });
+  }else{
+    setTimeout(function(){
+      heroWrites.forEach(function(el){ el.classList.add('in'); });
+    }, 150);
+    // Observe the parent: a fully clip-path-hidden element reports
+    // intersectionRatio 0 to IntersectionObserver, so it can never trigger itself.
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          (e.target._writeEls || []).forEach(function(el){ el.classList.add('in'); });
+          io.unobserve(e.target);
+        }
+      });
+    },{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.write:not(.write-hero)').forEach(function(el){
+      var parent = el.parentElement;
+      if(!parent){ el.classList.add('in'); return; }
+      if(!parent._writeEls){ parent._writeEls = []; io.observe(parent); }
+      parent._writeEls.push(el);
+    });
+  }
+})();
+
+// Section headings: words rise in one by one
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var heads = document.querySelectorAll('.sec-head h2');
+  heads.forEach(function(h){
+    var text = h.textContent.trim();
+    h.setAttribute('aria-label', text);
+    h.textContent = '';
+    h.classList.add('split');
+    text.split(/\s+/).forEach(function(word, i){
+      var span = document.createElement('span');
+      span.className = 'w';
+      span.setAttribute('aria-hidden','true');
+      span.textContent = word;
+      span.style.transitionDelay = (i * 70) + 'ms';
+      h.appendChild(span);
+      h.appendChild(document.createTextNode(' '));
+    });
+  });
+  if(!('IntersectionObserver' in window)){
+    heads.forEach(function(h){ h.classList.add('words-in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('words-in'); io.unobserve(e.target); }
+    });
+  },{threshold:.35});
+  heads.forEach(function(h){ io.observe(h); });
+})();
+
+// Typewriter: services rotate in the hero
+(function(){
+  var el = document.getElementById('typeText');
+  if(!el) return;
+  var words = ['Bridal Signature Package','Keratin Treatment','Hydra Whitening Facial','Party Makeup','Manicure & Pedicure'];
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    el.textContent = 'Bridal, keratin, facials and nails';
+    return;
+  }
+  var wi = 0, ci = 0, deleting = false, visible = true;
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(entries){ visible = entries[0].isIntersecting; })
+      .observe(el);
+  }
+  function tick(){
+    if(document.hidden || !visible){ setTimeout(tick, 600); return; }
+    var word = words[wi];
+    ci += deleting ? -1 : 1;
+    el.textContent = word.slice(0, ci);
+    var delay = deleting ? 30 : 62;
+    if(!deleting && ci === word.length){ delay = 1700; deleting = true; }
+    else if(deleting && ci === 0){ deleting = false; wi = (wi + 1) % words.length; delay = 380; }
+    setTimeout(tick, delay);
+  }
+  setTimeout(tick, 700);
+})();
+
+// 3D tilt on text cards (mouse / trackpad only; touch keeps the flip-in)
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var groups = [
+    ['.hero-media', 5],
+    ['.price-line div', 8],
+    ['.facts-row p', 7],
+    ['.pack', 7],
+    ['.deal', 5],
+    ['.gal-item', 8]
+  ];
+  groups.forEach(function(group){
+    document.querySelectorAll(group[0]).forEach(function(el){
+      var max = group[1], leaveTimer = null;
+      el.classList.add('tilt');
+      el.addEventListener('pointerenter', function(){
+        clearTimeout(leaveTimer);
+        el.classList.add('is-tilting');
+      });
+      el.addEventListener('pointermove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width;
+        var y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--mx', (x * 100) + '%');
+        el.style.setProperty('--my', (y * 100) + '%');
+        el.style.transform = 'perspective(900px) rotateX(' + ((0.5 - y) * max).toFixed(2) +
+          'deg) rotateY(' + ((x - 0.5) * max).toFixed(2) + 'deg) translateY(-4px)';
+      });
+      el.addEventListener('pointerleave', function(){
+        el.style.transform = '';
+        leaveTimer = setTimeout(function(){ el.classList.remove('is-tilting'); }, 260);
+      });
+    });
+  });
+})();
