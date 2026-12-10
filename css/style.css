@@ -465,3 +465,85 @@ input[type="text"],input[type="date"],select{font-size:16px}
   .reveal{opacity:1;transform:none;transition:none}
   .gal-item img{transition:none}
 }
+
+/* ===== 3D cards + writing animation (2026-12-10) ===== */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* handwriting reveal for script text: revealed left-to-right like a pen */
+.write{display:inline-block;max-width:100%;clip-path:inset(-30% 100% -30% 0);transition:clip-path 1.5s cubic-bezier(.55,0,.2,1)}
+.price-line b{white-space:normal;font-size:clamp(1.15rem,2vw,1.5rem)}
+.sec-head .script.write,.day-flow .script.write{display:inline-block}
+.hero h1 .script.write{display:block}
+.write.in{clip-path:inset(-30% -4% -30% 0)}
+.write-d1{transition-delay:.55s}
+.day-flow div:nth-child(2) .write{transition-delay:.4s}
+.day-flow div:nth-child(3) .write{transition-delay:.8s}
+.hero h1 .script{background-size:200% 100%;animation:goldShine 5s ease-in-out infinite alternate}
+@keyframes goldShine{from{background-position:0% 0}to{background-position:100% 0}}
+
+/* typewriter line in the hero */
+.type-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:16px;min-height:1.7em;font-size:1.02rem;color:#fff}
+.type-line .type-label{color:var(--gold-soft);font-weight:600;letter-spacing:.04em}
+.type-line .type-text{font-weight:500}
+.type-line .type-cursor{display:inline-block;width:2px;height:1.05em;background:var(--gold-bright);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:0}}
+
+/* section headings: words rise in 3D, gold rule draws itself */
+.sec-head h2.split{perspective:640px}
+.sec-head h2 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotateX(55deg);transform-origin:50% 100%;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.sec-head h2.words-in .w{opacity:1;transform:none}
+.sec-head.reveal::after{transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.55,0,.2,1) .25s}
+.sec-head.reveal.in::after{transform:scaleX(1)}
+
+/* cards enter with a 3D flip-up (visible on mobile too), staggered */
+.pack.reveal,.deal.reveal,.gal-item.reveal,.facts-row p.reveal{
+  transform:perspective(900px) rotateX(10deg) translateY(30px);transform-origin:50% 100%;
+  transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.pack.reveal.in,.deal.reveal.in,.gal-item.reveal.in,.facts-row p.reveal.in{transform:none}
+.facts-row p:nth-child(2),.gal-item:nth-child(2),.pack-grid .pack:nth-child(2){transition-delay:.08s}
+.facts-row p:nth-child(3),.gal-item:nth-child(3){transition-delay:.16s}
+.facts-row p:nth-child(4),.gal-item:nth-child(4){transition-delay:.24s}
+.deal-list .deal:nth-child(2){transition-delay:.1s}
+.deal-list .deal:nth-child(3){transition-delay:.2s}
+
+/* hero price tiles flip in on load (backwards fill so tilt still works after) */
+.price-line div{animation:cardIn .8s cubic-bezier(.2,.7,.2,1) backwards}
+.price-line div:nth-child(2){animation-delay:.12s}
+.price-line div:nth-child(3){animation-delay:.24s}
+@keyframes cardIn{from{opacity:0;transform:perspective(700px) rotateX(14deg) translateY(20px)}to{opacity:1;transform:none}}
+
+/* rating chip floats above the hero photo */
+.rating-chip{animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateZ(45px) translateY(0)}50%{transform:translateZ(45px) translateY(-7px)}}
+
+/* 3D tilt cards (pointer devices; JS adds .tilt) */
+.tilt{position:relative;transform-style:preserve-3d}
+.tilt::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.15),transparent 46%)}
+.tilt:hover::before{opacity:1}
+.tilt.is-tilting{transition:transform .16s ease-out,box-shadow .3s ease!important;transition-delay:0s!important}
+.hero-media.tilt::before{border-radius:999px 999px 18px 18px;z-index:3}
+.gal-item span{z-index:2}
+.pack .flag{z-index:3}
+/* depth layers inside tilted cards */
+.price-line b,.facts-row b{display:block;transform:translateZ(24px)}
+.pack h3,.pack .price{transform:translateZ(30px)}
+.pack ul{transform:translateZ(16px)}
+.pack .btn{transform:translateZ(26px)}
+.pack .flag{transform:translateZ(42px)}
+.deal h3,.deal .range{transform:translateZ(22px)}
+@media (hover:hover) and (pointer:fine){
+  .pack:hover{box-shadow:0 34px 70px rgba(0,0,0,.55)}
+  .deal:hover,.facts-row p:hover{box-shadow:0 24px 48px rgba(26,21,18,.18)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .write{clip-path:none;transition:none}
+  .hero h1 .script{animation:none}
+  .type-line .type-cursor{animation:none}
+  .sec-head h2 .w{opacity:1;transform:none;transition:none}
+  .sec-head.reveal::after{transform:none;transition:none}
+  .pack.reveal,.deal.reveal,.gal-item.reveal,.facts-row p.reveal{transform:none;transition:none}
+  .price-line div,.rating-chip{animation:none}
+  .tilt::before{display:none}
+}
