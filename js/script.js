@@ -90,3 +90,39 @@
   });
   update();
 })();
+
+// Mobile menu
+(function(){
+  var btn=document.getElementById('menuBtn'), links=document.getElementById('navLinks');
+  if(!btn||!links) return;
+  btn.addEventListener('click',function(){
+    var open=links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open?'true':'false');
+    btn.setAttribute('aria-label', open?'Menu band karein':'Menu kholein');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){ links.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Menu kholein'); });
+  });
+})();
+
+// Gallery -> service tab
+(function(){
+  document.querySelectorAll('[data-open-panel]').forEach(function(item){
+    item.addEventListener('click',function(){
+      var tab=document.querySelector('.tab[data-panel="'+item.getAttribute('data-open-panel')+'"]');
+      if(tab) tab.click();
+      document.getElementById('services').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();
+
+// Reveal on scroll (reduced-motion safe)
+(function(){
+  var els=document.querySelectorAll('.sec-head,.facts-row p,.gal-item,.pack,.deal,.book-card,.preview-wrap,.visit-col,.faq details');
+  if(!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  els.forEach(function(el){ el.classList.add('reveal'); });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.05,rootMargin:'0px 0px 8% 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
